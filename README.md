@@ -13,11 +13,11 @@ where its commit history lives.
 
 **Bug Hunters**, DEPI Software Testing track:
 
-- Youssef Elbeltagi
-- Abdulrahman Elmaghazy
-- Mostafa Elgahry
+- Youssef El Beltagi, team leader
+- Abdulrahman El Moghazy
 - Hend Amr
-- Mosaad Essam
+- Mostafa El Gohary
+- Mosad Essam
 - Mohammed Maher
 
 ## The web run in numbers
