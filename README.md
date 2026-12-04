@@ -4,8 +4,10 @@ Software testing project on **[Practice Software Testing / Toolshop](https://pra
 carried out by the Bug Hunters QA team under the Digital Egypt Pioneers Initiative (DEPI),
 Software Testing track. Reported 11 November 2026.
 
-This repository holds the testing documents. The UI automation suite lives in its own
-repository: **[depi-automation-test-store](https://github.com/elbltagi/depi-automation-test-store)**.
+This repository holds the whole project: the testing documents and the UI automation
+suite. The automation is also developed in its own repository,
+[depi-automation-test-store](https://github.com/elbltagi/depi-automation-test-store),
+where its commit history lives.
 
 ## The web run in numbers
 
@@ -72,6 +74,45 @@ one with the part of the story it refers to. The number of comments per story is
 not the same, because the stories are not the same size: registration has six and
 favorites has three.
 
+## [automation/](automation)
+
+Java 17 · Maven · Selenium 4 · TestNG 7 · ExtentReports 5
+
+Twelve test classes across seven suites: authentication, catalog, product, checkout,
+end to end, contact and integration.
+
+```bash
+cd automation
+mvn test                       # the whole suite, as declared in testng.xml
+mvn test -Dtest=CartTests      # one class
+```
+
+In PowerShell, quote the long form or it splits at the dot:
+`mvn test "-Dsurefire.suiteXmlFiles=testng.xml"`
+
+You need JDK 17 or newer, Maven 3.8+, and Chrome. Selenium 4 resolves the driver
+itself, so there is no ChromeDriver to install.
+
+| | |
+|---|---|
+| `src/test/java/Toolshop/Auth/` | login and registration, with the expected validation messages kept in `constants/` and the test data in `utils/TestDataBuilder` |
+| `src/test/java/Toolshop/catalog/` | the filters on the product list |
+| `src/test/java/Toolshop/product/` | product details and the quantity selector |
+| `src/test/java/Toolshop/Checkout/` | cart, sign in step, billing address and payment, with the test data in `Data/` |
+| `src/test/java/Toolshop/end/` | the end to end purchase journey |
+| `src/test/java/Toolshop/contactForm/` | the contact form |
+| `src/test/java/Toolshop/Integration/` | registration through to the profile page |
+| `src/test/java/Toolshop/bugreport/` | the HTML bug report written after a run, and the TestNG listener that drives it |
+| `plan/` | the automation plan and the six per member task sheets, as Markdown and PDF |
+
+The report listener is registered through
+`src/test/resources/META-INF/services/org.testng.ITestNGListener` rather than in
+`testng.xml`, so a run started from the IDE produces the report too.
+
+Surefire is pointed at `testng.xml` in the POM on purpose. Its default name
+patterns only match three of the twelve test classes, so without that line most of
+the suite is skipped without saying so.
+
 ## [mobile-testing/](mobile-testing)
 
 Testing of the Swag Labs Mobile App on an Android emulator, in four modules: login,
@@ -89,7 +130,7 @@ Stated here rather than left to be discovered:
    written up as individual defect reports. They exist only as a Failed verdict in
    the workbooks.
 2. **Mobile testing** covers the Swag Labs Mobile App, not Toolshop. Toolshop itself
-   was not tested on a mobile device or emulator.
+   was not tested on a mobile device or emulator, and there is no mobile automation.
 3. The user stories were written from the application's documented behaviour.
    [`user-stories/verify-against-the-app.md`](user-stories/verify-against-the-app.md)
    is the checklist used to confirm the message strings and field limits against the

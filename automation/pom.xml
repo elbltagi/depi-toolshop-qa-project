@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>org.example</groupId>
+    <artifactId>ToolShop</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <!-- release, not source/target: it also sets the location of the JDK 17
+             system modules, which -source/-target leaves unset on a newer JDK -->
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+    <dependencies>
+        <!-- Source: https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java -->
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>4.53.0</version>
+        </dependency>
+        <!-- Source: https://mvnrepository.com/artifact/org.testng/testng -->
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>7.12.0</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Source: https://mvnrepository.com/artifact/com.aventstack/extentreports -->
+        <dependency>
+            <groupId>com.aventstack</groupId>
+            <artifactId>extentreports</artifactId>
+            <version>5.1.2</version>
+            <scope>test</scope>
+            <exclusions>
+                <!-- extentreports leaks Lombok 1.18.26 onto the classpath. It is a
+                     compile-time-only processor, nothing needs it at runtime, and
+                     versions below 1.18.46 crash javac on JDK 25+ (TypeTag.UNKNOWN),
+                     which breaks the IntelliJ build. -->
+                <exclusion>
+                    <groupId>org.projectlombok</groupId>
+                    <artifactId>lombok</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
+                <configuration>
+                    <!--
+                      Run the whole suite by default. Without this, surefire only matches
+                      its default name patterns (Test*, *Test, *Tests), which is 3 of the
+                      12 test classes - 20 tests out of 76. Login, Rigster, filters,
+                      end_to_end, BillingAddress, contact, ProductDetails, QuantitySelector
+                      and RegisterToProfile are all skipped by name alone.
+
+                      Surefire ignores suiteXmlFiles whenever -Dtest is given, so
+                      "mvn test -Dtest=CartTests" still runs that one class (verified).
+
+                      In PowerShell, quote the long form or it splits at the dot:
+                      mvn test "-Dsurefire.suiteXmlFiles=testng.xml"
+                    -->
+                    <suiteXmlFiles>
+                        <suiteXmlFile>testng.xml</suiteXmlFile>
+                    </suiteXmlFiles>
+
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+
+        <profile>
+            <id>suite</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <configuration>
+                            <suiteXmlFiles>
+                                <suiteXmlFile>testng.xml</suiteXmlFile>
+                            </suiteXmlFiles>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+
+</project>

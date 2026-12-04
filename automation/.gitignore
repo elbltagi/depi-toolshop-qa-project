@@ -1,0 +1,14 @@
+﻿target/
+*.class
+*.jar
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+test-output/
+allure-results/
+screenshots/
+src/test/resources/config.local.properties
+.env
