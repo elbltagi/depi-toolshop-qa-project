@@ -9,6 +9,17 @@ suite. The automation is also developed in its own repository,
 [depi-automation-test-store](https://github.com/elbltagi/depi-automation-test-store),
 where its commit history lives.
 
+## The team
+
+**Bug Hunters**, DEPI Software Testing track:
+
+- Youssef Elbeltagi
+- Abdulrahman Elmaghazy
+- Mostafa Elgahry
+- Hend Amr
+- Mosaad Essam
+- Mohammed Maher
+
 ## The web run in numbers
 
 Toolshop, the web application.
@@ -130,8 +141,3 @@ Stated here rather than left to be discovered:
    the workbooks.
 2. **Mobile testing** covers the Swag Labs Mobile App, not Toolshop. Toolshop itself
    was not tested on a mobile device or emulator, and there is no mobile automation.
-
-## Team
-
-Bug Hunters QA team, DEPI Software Testing track:
-Youssef Elbeltagi, Abdulrahman, Hend, Mostafa, Mos3ad, Mohammed.
