@@ -130,10 +130,6 @@ Stated here rather than left to be discovered:
    the workbooks.
 2. **Mobile testing** covers the Swag Labs Mobile App, not Toolshop. Toolshop itself
    was not tested on a mobile device or emulator, and there is no mobile automation.
-3. The user stories were written from the application's documented behaviour.
-   [`user-stories/verify-against-the-app.md`](user-stories/verify-against-the-app.md)
-   is the checklist used to confirm the message strings and field limits against the
-   running application.
 
 ## Team
 
