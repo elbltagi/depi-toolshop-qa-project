@@ -103,7 +103,6 @@ itself, so there is no ChromeDriver to install.
 | `src/test/java/Toolshop/contactForm/` | the contact form |
 | `src/test/java/Toolshop/Integration/` | registration through to the profile page |
 | `src/test/java/Toolshop/bugreport/` | the HTML bug report written after a run, and the TestNG listener that drives it |
-| `plan/` | the automation plan and the six per member task sheets, as Markdown and PDF |
 
 The report listener is registered through
 `src/test/resources/META-INF/services/org.testng.ITestNGListener` rather than in
