@@ -73,6 +73,7 @@ The execution phase and everything it produced.
 | [`bug-reports/`](manual-testing/bug-reports) | Eight module bug reports plus the end to end purchase journey report. 59 defects with steps to reproduce, severity, priority and evidence. Word sources in `editable-docx/`. |
 | [`summary-reports/`](manual-testing/summary-reports) | Ten per module summary reports, with the matching figures as PDF including a cross module roll up. |
 | [`evidence/`](manual-testing/evidence) | The screenshots behind the defects and the end to end journey. |
+| [`us-008-us-009-re-execution-notes.md`](manual-testing/us-008-us-009-re-execution-notes.md) | The failed US-008 and US-009 cases run again on 7 December 2026 against a later build, case by case: what now passes, what still fails, and what stayed blocked. |
 
 ## [static-testing/](static-testing)
 
@@ -130,6 +131,11 @@ home page, product page, and cart and checkout. Four test case workbooks holding
 cases, four bug reports, and four summary reports. The target application is not
 Toolshop, which is why its numbers are reported separately above.
 
+## [project-documents/](project-documents)
+
+The project reported as a whole: the project documentation in Word and PDF, and the
+final presentation.
+
 ---
 
 ## Known gaps
@@ -138,6 +144,10 @@ Stated here rather than left to be discovered:
 
 1. **US-008 and US-009** were executed and produced 29 failures that were never
    written up as individual defect reports. They exist only as a Failed verdict in
-   the workbooks.
+   the workbooks. The failed cases were later run again against a later build and
+   written up in
+   [`manual-testing/us-008-us-009-re-execution-notes.md`](manual-testing/us-008-us-009-re-execution-notes.md),
+   which also records 14 cases that a required field blocker on the shared demo
+   account leaves unexecutable until a dedicated account exists.
 2. **Mobile testing** covers the Swag Labs Mobile App, not Toolshop. Toolshop itself
    was not tested on a mobile device or emulator, and there is no mobile automation.
