@@ -133,8 +133,10 @@ Toolshop, which is why its numbers are reported separately above.
 
 ## [project-documents/](project-documents)
 
-The project reported as a whole: the project documentation in Word and PDF, and the
-final presentation.
+The project reported as a whole: the project documentation in Word and PDF, the
+final presentation, and the one-page project infographic in PNG and PDF. Every figure
+on the infographic is taken from the execution workbooks and the dashboard data, not
+retyped.
 
 ---
 
